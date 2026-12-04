@@ -546,6 +546,14 @@ img {
 .about-collage .img-a {
   border-radius: 26px;
   overflow: hidden;
+  box-shadow: 0 24px 48px -16px rgba(10, 31, 72, 0.22);
+}
+.about-collage .img-a img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
 }
 .about-collage .img-b {
   position: absolute;
