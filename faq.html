@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questions Fréquentes &mdash; CRT | Caisse de Retraites du Togo</title>
+<meta name="description" content="Réponses officielles sur le calendrier des versements le 20 du mois, le contrôle de vie biométrique BIOSECU-CRT, la liquidation des dossiers et les agences CRT.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Bootstrap -->
+<link href="assets/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link href="assets/style.css" rel="stylesheet" />
+<link rel="icon" type="image/png" href="assets/crt-logo.png">
+</head>
+<body>
+
+<div id="preloader" aria-hidden="true">
+  <div class="preload-ring">
+    <img src="assets/crt-logo.png" alt="Logo CRT" class="preload-logo">
+  </div>
+  <div class="preload-text">CAISSE DE RETRAITES DU TOGO&hellip;</div>
+</div>
+
+<div class="togo-ribbon"></div>
+<div class="crt-topbar">
+  <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-start gap-2">
+      <span class="d-inline-flex align-items-center gap-2 fw-bold text-white text-uppercase" style="letter-spacing:.06em;font-size:.72rem;">
+        <span class="crt-topbar-dot"></span>
+        République Togolaise
+      </span>
+      <span class="text-secondary d-none d-sm-inline">&bull;</span>
+      <span class="d-none d-sm-inline" style="color:#94a3b8;">Travail &mdash; Liberté &mdash; Patrie</span>
+      <span class="text-secondary d-none d-lg-inline">&bull;</span>
+      <span class="d-none d-lg-inline" style="color:#94a3b8;">Ministère de l'Économie et des Finances</span>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <div class="crt-a11y-pill">
+        <button type="button" onclick="setFontSize('normal')" id="btn-font-normal" class="crt-a11y-btn active" title="Taille normale">A</button>
+        <button type="button" onclick="setFontSize('large')" id="btn-font-large" class="crt-a11y-btn" title="Texte agrandi">A⁺</button>
+        <button type="button" onclick="toggleContrast()" id="btn-contrast" class="crt-a11y-btn" style="color:#D4A843;" title="Mode fort contraste">◐</button>
+      </div>
+      <a href="tel:+22822214011" class="d-inline-flex align-items-center gap-1 text-white fw-semibold" style="font-size:.75rem;">
+        <i class="bi bi-telephone-fill" style="color:#D4A843;"></i>
+        <span>(+228) 22 21 40 11</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-hw" id="mainNav">
+  <div class="container">
+    <a class="hw-logo" href="index.html">
+      <img src="assets/crt-logo.png" alt="Logo CRT" class="crt-logo-img">
+      <span class="crt-logo-text">
+        <span class="crt-logo-title">Caisse de Retraites du Togo</span>
+        <span class="crt-logo-sub">Prévoyance Sociale de l'État &bull; Loi N° 91-11</span>
+      </span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Ouvrir le menu">
+      <i class="bi bi-list fs-2"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav nav-hw mx-auto mt-3 mt-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html#home">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#calendrier">Calendrier</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#demarches">Démarches</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#simulateur">Simulateur</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">Communiqués</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#agences">Agences</a></li>
+      </ul>
+      <button type="button" onclick="openBiosecuModal()" class="btn-hw-primary d-none d-lg-inline-flex">
+        <i class="bi bi-shield-check"></i> Portail BIOSECU
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="policy-hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="container position-relative text-center" data-aos="fade-up">
+    <span class="eyebrow"><i class="bi bi-question-circle-fill"></i> Réponses Immédiates</span>
+    <h1 class="hero-title mt-3 mx-auto" style="font-size:clamp(2rem,4vw,2.9rem);max-width:740px;">Questions Fréquentes CRT</h1>
+    <p class="hero-lead mt-3 mx-auto text-center">Tout savoir sur les virements du 20 du mois, l'enrôlement biométrique BIOSECU-CRT, la liquidation des dossiers et nos 7 agences régionales.</p>
+
+    <div class="faq-search mt-4" data-aos="fade-up" data-aos-delay="100">
+      <i class="bi bi-search"></i>
+      <input type="text" id="faqSearch" placeholder="Rechercher : ex. 'BIOSECU', 'RIB', 'réversion', '20 du mois'..." aria-label="Rechercher dans la FAQ">
+      <button class="clear-btn" id="faqClear" type="button" aria-label="Effacer"><i class="bi bi-x-lg"></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="pb-0" style="padding-top:20px;">
+  <div class="container">
+    <div class="faq-cats" data-aos="fade-up">
+      <button class="faq-cat-btn active" data-cat="all" type="button"><i class="bi bi-grid-fill"></i>Toutes</button>
+      <button class="faq-cat-btn" data-cat="paiements" type="button"><i class="bi bi-calendar-check-fill"></i>Paiements</button>
+      <button class="faq-cat-btn" data-cat="biosecu" type="button"><i class="bi bi-fingerprint"></i>BIOSECU-CRT</button>
+      <button class="faq-cat-btn" data-cat="liquidation" type="button"><i class="bi bi-file-earmark-text-fill"></i>Liquidation</button>
+      <button class="faq-cat-btn" data-cat="reversion" type="button"><i class="bi bi-people-fill"></i>Réversion &amp; INAM</button>
+      <button class="faq-cat-btn" data-cat="agences" type="button"><i class="bi bi-geo-alt-fill"></i>Agences</button>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+
+    <!-- PAIEMENTS -->
+    <div class="faq-group" data-group="paiements">
+      <div class="faq-group-title"><span class="gi"><i class="bi bi-calendar-check-fill"></i></span>Paiements &amp; Calendrier</div>
+      <div class="accordion faq-accordion" id="accPaiements">
+
+        <div class="faq-item" data-cat="paiements" data-aos="fade-up">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+                À quelle date exacte chaque mois les pensions sont-elles virées ?
+              </button>
+            </h2>
+            <div id="q1" class="accordion-collapse collapse" data-bs-parent="#accPaiements">
+              <div class="accordion-body">Les ordres de virement sont transmis aux banques et à la Poste au plus tard le <strong>20 de chaque mois</strong>. En cas de jour férié ou de week-end, la date de valeur est anticipée au jour ouvré précédent (par exemple le <strong>19 décembre 2026</strong> pour l'échéance de décembre).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="paiements" data-aos="fade-up">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+                Quelles sont les démarches pour un changement de banque (RIB) ?
+              </button>
+            </h2>
+            <div id="q2" class="accordion-collapse collapse" data-bs-parent="#accPaiements">
+              <div class="accordion-body">Présentez-vous en agence muni d'une <strong>attestation de non-engagement</strong> de votre ancienne banque, d'un <strong>nouveau RIB certifié</strong> et de votre pièce d'identité togolaise originale.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BIOSECU-CRT -->
+    <div class="faq-group" data-group="biosecu">
+      <div class="faq-group-title"><span class="gi"><i class="bi bi-fingerprint"></i></span>Contrôle de vie BIOSECU-CRT</div>
+      <div class="accordion faq-accordion" id="accBiosecu">
+
+        <div class="faq-item" data-cat="biosecu" data-aos="fade-up">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">
+                Comment faire si je ne possède pas de smartphone pour BIOSECU ?
+              </button>
+            </h2>
+            <div id="q3" class="accordion-collapse collapse" data-bs-parent="#accBiosecu">
+              <div class="accordion-body">Vous pouvez effectuer l'enrôlement sur le smartphone d'un proche ou vous rendre dans l'une de nos <strong>7 agences régionales</strong> où nos conseillers vous enrôlent gratuitement en 2 minutes.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="biosecu" data-aos="fade-up">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4">
+                Quelles sont les étapes du contrôle de vie en ligne sur crt.tg ?
+              </button>
+            </h2>
+            <div id="q4" class="accordion-collapse collapse" data-bs-parent="#accBiosecu">
+              <div class="accordion-body">Le parcours comprend 4 étapes simples : 1) Saisie de votre numéro de pension sur <strong>crt.tg</strong> ; 2) Validation par code SMS reçu instantanément ; 3) Photo de votre pièce d'identité + selfie facial ; 4) Téléchargement de votre récépissé électronique officiel valable 12 mois. La campagne actuelle est ouverte jusqu'au <strong>16 février 2027</strong>.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="biosecu" data-aos="fade-up">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q5">
+                Je réside à l'étranger (diaspora), dois-je me rendre au consulat ?
+              </button>
+            </h2>
+            <div id="q5" class="accordion-collapse collapse" data-bs-parent="#accBiosecu">
+              <div class="accordion-body">Non. Plus besoin de certifier votre existence auprès des consulats : <strong>BIOSECU-CRT</strong> certifie votre identité à distance par biométrie vivante depuis l'étranger.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- LIQUIDATION -->
+    <div class="faq-group" data-group="liquidation">
+      <div class="faq-group-title"><span class="gi"><i class="bi bi-file-earmark-text-fill"></i></span>Liquidation &amp; Calcul des Pensions</div>
+      <div class="accordion faq-accordion" id="accLiquidation">
+
+        <div class="faq-item" data-cat="liquidation" data-aos="fade-up">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q6">
+                Quand faut-il déposer son dossier de départ à la retraite ?
+              </button>
+            </h2>
+            <div id="q6" class="accordion-collapse collapse" data-bs-parent="#accLiquidation">
+              <div class="accordion-body">Il est recommandé d'anticiper votre départ dès <strong>6 mois à l'avance</strong> afin d'assurer le versement de votre premier arrérage de pension sans interruption de solde.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="liquidation" data-aos="fade-up">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q7">
+                Quelles sont les pièces obligatoires pour la liquidation ?
+              </button>
+            </h2>
+            <div id="q7" class="accordion-collapse collapse" data-bs-parent="#accLiquidation">
+              <div class="accordion-body">Vous devez fournir : l'arrêté de mise à la retraite ou de radiation des contrôles, l'état récapitulatif des services civils ou militaires, le certificat de cessation de paiement délivré par la Solde, et un Relevé d'Identité Bancaire (RIB) certifié au Togo.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="liquidation" data-aos="fade-up">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q8">
+                Quel est le taux maximal prévu par la Loi N° 91-11 ?
+              </button>
+            </h2>
+            <div id="q8" class="accordion-collapse collapse" data-bs-parent="#accLiquidation">
+              <div class="accordion-body">Selon le barème légal de la Loi N° 91-11, le taux de liquidation atteint <strong>75%</strong> pour les corps civils (catégories A1, A2, B, C) et <strong>80%</strong> pour les Forces Armées Togolaises (FAT) et la Gendarmerie (avec 6% de retenue salariale et 14% de part employeur État). Vous pouvez effectuer une estimation avec notre <a href="index.html#simulateur">Simulateur Officiel</a>.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- REVERSION & INAM -->
+    <div class="faq-group" data-group="reversion">
+      <div class="faq-group-title"><span class="gi"><i class="bi bi-people-fill"></i></span>Réversion &amp; Couverture Santé INAM</div>
+      <div class="accordion faq-accordion" id="accReversion">
+
+        <div class="faq-item" data-cat="reversion" data-aos="fade-up">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q9">
+                Quel pourcentage est versé au titre de la pension de réversion ?
+              </button>
+            </h2>
+            <div id="q9" class="accordion-collapse collapse" data-bs-parent="#accReversion">
+              <div class="accordion-body">En cas de décès du pensionné, la CRT assure le versement de <strong>50% des droits au conjoint survivant</strong> et aux orphelins dans les conditions prévues par la loi.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-cat="reversion" data-aos="fade-up">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q10">
+                Comment fonctionne la couverture santé avec l'INAM à la retraite ?
+              </button>
+            </h2>
+            <div id="q10" class="accordion-collapse collapse" data-bs-parent="#accReversion">
+              <div class="accordion-body">Grâce au <strong>guichet unique conjoint CRT &mdash; INAM</strong>, les nouveaux pensionnés bénéficient d'un accès aux soins sans interruption dès le premier mois d'admission à la retraite.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- AGENCES -->
+    <div class="faq-group mb-0" data-group="agences">
+      <div class="faq-group-title"><span class="gi"><i class="bi bi-geo-alt-fill"></i></span>Agences &amp; Horaires</div>
+      <div class="accordion faq-accordion" id="accAgences">
+
+        <div class="faq-item" data-cat="agences" data-aos="fade-up">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q11">
+                Où se trouvent les 7 agences CRT et quels sont les horaires ?
+              </button>
+            </h2>
+            <div id="q11" class="accordion-collapse collapse" data-bs-parent="#accAgences">
+              <div class="accordion-body">Les guichets sont ouverts du <strong>lundi au vendredi de 07h00 à 17h30</strong> à : Siège Lomé (+228 22 21 40 11), Annexe Bè-Klikamé (+228 22 50 50 26), Kpalimé (+228 24 41 08 34), Atakpamé (+228 24 40 10 41), Sokodé (+228 25 50 17 34), Kara (+228 26 60 19 31) et Dapaong (+228 27 70 87 03).</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="faq-empty" id="faqEmpty">
+      <i class="bi bi-search"></i>
+      <div class="fw-bold font-display">Aucune question correspondante</div>
+      <div class="small">Essayez un autre mot-clé ou parcourez toutes les catégories ci-dessus.</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section-pad pt-0">
+  <div class="container">
+    <div class="faq-cta" data-aos="zoom-in">
+      <div class="content">
+        <i class="bi bi-headset" style="font-size:2.2rem;"></i>
+        <h3 class="font-display fw-bold mt-3 mb-2" style="font-size:1.5rem;">Besoin d'une assistance personnalisée ?</h3>
+        <p class="mb-4" style="opacity:.92;">Contactez le Centre d'Appel National au (+228) 22 21 40 11 ou écrivez-nous directement.</p>
+        <a href="index.html#contact" class="btn-cta" style="display:inline-flex;align-items:center;gap:8px;"><i class="bi bi-envelope-fill"></i> Contacter la CRT</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-hw">
+  <svg class="footer-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path fill="#0C1B2E" d="M0,32 C240,70 480,0 720,18 C960,36 1200,70 1440,26 L1440,70 L0,70 Z"></path>
+  </svg>
+  <span class="footer-glow"></span>
+  <span class="footer-glow-2"></span>
+  <div class="container footer-top">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <a class="hw-logo text-white" href="index.html">
+          <img src="assets/crt-logo.png" alt="Logo CRT" class="crt-logo-img">
+          <span class="crt-logo-text">
+            <span class="crt-logo-title">Caisse de Retraites du Togo</span>
+            <span class="crt-logo-sub">Loi N° 91-11 du 23 mai 1991</span>
+          </span>
+        </a>
+        <p class="mt-3">Établissement public à caractère social, personnalité morale et autonomie financière. Tutelle : Ministère de l'Économie et des Finances.</p>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <h6>Guichets Numériques</h6>
+        <ul>
+          <li><a class="footer-link" href="index.html#guichet-express"><i class="bi bi-caret-right-fill"></i>Vérifier matricule</a></li>
+          <li><a class="footer-link" href="index.html#calendrier"><i class="bi bi-caret-right-fill"></i>Calendrier 2026</a></li>
+          <li><a class="footer-link" href="index.html#demarches"><i class="bi bi-caret-right-fill"></i>Démarches</a></li>
+          <li><a class="footer-link" href="index.html#simulateur"><i class="bi bi-caret-right-fill"></i>Simulateur</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <h6>Portails d'État</h6>
+        <ul>
+          <li><a class="footer-link" href="https://presidence.gouv.tg" target="_blank" rel="noopener"><i class="bi bi-caret-right-fill"></i>Présidence</a></li>
+          <li><a class="footer-link" href="https://finances.gouv.tg" target="_blank" rel="noopener"><i class="bi bi-caret-right-fill"></i>Économie &amp; Finances</a></li>
+          <li><a class="footer-link" href="https://inam.tg" target="_blank" rel="noopener"><i class="bi bi-caret-right-fill"></i>INAM Santé</a></li>
+          <li><a class="footer-link" href="https://cipres.org" target="_blank" rel="noopener"><i class="bi bi-caret-right-fill"></i>CIPRES</a></li>
+        </ul>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <h6>Siège Lomé</h6>
+        <div class="footer-contact-item"><span class="ic"><i class="bi bi-geo-alt-fill"></i></span><span>Quartier Administratif, Lomé</span></div>
+        <div class="footer-contact-item"><span class="ic"><i class="bi bi-envelope-fill"></i></span><span>contact@crt.tg</span></div>
+        <div class="footer-contact-item"><span class="ic"><i class="bi bi-telephone-fill"></i></span><span>(+228) 22 21 40 11 / 22 21 60 51</span></div>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <div>&copy; 2026 Caisse de Retraites du Togo (CRT) &mdash; Tous droits réservés.</div>
+        <div class="footer-bottom-links mt-2">
+          <a href="privacy-policy.html">Protection des données</a>
+          <a href="terms-of-service.html">Mentions légales</a>
+          <a href="financial-reports.html">Rapports &amp; Barèmes</a>
+          <a href="faq.html">Questions fréquentes</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-donate-bar">
+  <button type="button" onclick="openBiosecuModal()" class="btn-hw-primary">Portail BIOSECU-CRT <i class="bi bi-shield-check"></i></button>
+</div>
+
+<div id="scrollTop" role="button" aria-label="Haut de page" tabindex="0">
+  <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"></circle><circle class="progress" cx="26" cy="26" r="23"></circle></svg>
+  <i class="bi bi-arrow-up"></i>
+</div>
+
+<div class="modal fade" id="crtInfoModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:20px;border:none;">
+      <div class="modal-header border-0 pb-1">
+        <span id="crtModalBadge" class="crt-badge-pill crt-badge-brand">BIOSECU-CRT</span>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body pt-2">
+        <h5 id="crtModalTitle" class="font-display fw-bold mb-3">Contrôle de vie biométrique</h5>
+        <p id="crtModalBody" class="text-muted mb-0"></p>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn-hw-outline py-2 px-4" data-bs-dismiss="modal">Fermer</button>
+        <a id="crtModalCta" href="https://crt.tg/" target="_blank" rel="noopener" class="btn-hw-primary py-2 px-4">Accéder à BIOSECU</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="crtToast" class="crt-toast" role="status" aria-live="polite">
+  <span style="width:8px;height:8px;border-radius:50%;background:#D4A843;"></span>
+  <span id="crtToastText">Opération effectuée</span>
+</div>
+
+<script src="assets/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="assets/script.js"></script>
+</body>
+</html>
