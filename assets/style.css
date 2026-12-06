@@ -49,15 +49,18 @@ a {
   text-transform: uppercase;
 }
 :root {
-  --clr-primary: #1B4F8A;
-  --clr-primary-dark: #133769;
-  --clr-primary-light: #EEF3FB;
+  --clr-primary: #053796;
+  --clr-primary-dark: #03266B;
+  --clr-primary-light: #EBF1FA;
+  --clr-action: #053796;
+  --clr-accent-light: #2B5BB8;
   --clr-secondary: #D4A843;
   --clr-secondary-light: #F5EDD8;
-  --clr-accent: #059669;
-  --clr-bg: #FAFBFD;
-  --clr-surface: #ffffff;
-  --clr-text: #0A1F48;
+  --clr-accent: #15803D;
+  --clr-bg: #FFFFFF;
+  --clr-surface: #FFFFFF;
+  --clr-border: #E0E0E0;
+  --clr-text: #333333;
   --clr-text-muted: #5b6b7c;
   --radius: 20px;
   --radius-sm: 12px;
@@ -2888,4 +2891,153 @@ body.high-contrast { filter: contrast(120%) saturate(108%); }
   .crt-logo-sub {
     display: none;
   }
+}
+
+
+/* ============================================
+   HARMONISATION CRT — ACCESSIBILITÉ & SOBRIÉTÉ
+============================================ */
+html {
+  font-size: 18px;
+}
+html.font-size-lg {
+  font-size: 20px;
+}
+body {
+  font-size: 1rem;
+  line-height: 1.6;
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+}
+/* Suppression des effets décoratifs superflus */
+.blob,
+#preloader {
+  display: none !important;
+}
+/* Topbar institutionnelle & Accessibilité A / A+ */
+.crt-topbar {
+  background-color: var(--clr-primary-dark);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  padding: 0.4rem 0;
+}
+.crt-topbar a {
+  color: #E2E8F0;
+}
+.crt-topbar a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+.crt-a11y-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.crt-a11y-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.crt-a11y-btn.active,
+.crt-a11y-btn:hover {
+  background: #FFFFFF;
+  color: var(--clr-primary-dark);
+}
+/* Badges de transparence (données de démonstration) */
+.crt-demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #F59E0B;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+/* Cartes Téléservices & Parcours assuré */
+.crt-teleservice-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  height: 100%;
+  transition: border-color 0.2s ease;
+}
+.crt-teleservice-card:hover {
+  border-color: var(--clr-action);
+}
+.crt-parcours-step {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-top: 4px solid var(--clr-primary);
+  border-radius: 10px;
+  padding: 1.25rem;
+  height: 100%;
+}
+.crt-parcours-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--clr-primary-dark);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+.crt-partner-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--clr-primary-dark);
+}
+
+/* Typographie Charte Graphique CRT : Gill Sans (titres) + Open Sans (corps) */
+body {
+  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+h1, h2, h3, h4, .font-display, .section-title, .hero-title {
+  font-family: 'Gill Sans', 'Gill Sans MT', 'Open Sans', sans-serif;
+}
+
+/* Suppression des dégradés et effets lumineux (aplat uni Charte CRT) */
+.hero,
+.hero-glow,
+.cta-banner,
+.testi-section,
+.btn-hw-primary,
+.stats-band {
+  background-image: none !important;
+}
+.hero {
+  background-color: #FFFFFF !important;
+}
+.hero-glow {
+  display: none !important;
+}
+.cta-banner,
+.testi-section {
+  background-color: var(--clr-primary) !important;
+}
+.btn-hw-primary {
+  background-color: var(--clr-primary) !important;
+}
+.btn-hw-primary:hover {
+  background-color: var(--clr-primary-dark) !important;
 }

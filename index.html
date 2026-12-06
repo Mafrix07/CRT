@@ -9,7 +9,7 @@
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 
 <!-- Bootstrap -->
 <link href="assets/bootstrap.min.css" rel="stylesheet">
@@ -32,10 +32,6 @@
   <div class="preload-text">CAISSE DE RETRAITES DU TOGO&hellip;</div>
 </div>
 
-<!-- ============================================
-     RUBAN TRICOLORE & TOPBAR INSTITUTIONNELLE
-============================================ -->
-<div class="togo-ribbon"></div>
 <!-- ============================================
      NAVBAR
 ============================================ -->
@@ -91,7 +87,7 @@
               </span>
               <span class="fw-bold font-display" style="font-size:.95rem;">Vérifier mon statut de pensionné</span>
             </div>
-            <span class="text-muted small d-none d-sm-inline">Guichet Express</span>
+            <span class="crt-demo-badge"><i class="bi bi-info-circle"></i> Données de démonstration</span>
           </div>
 
           <form onsubmit="verifierPension(event)" class="d-flex flex-column flex-sm-row gap-2">
@@ -300,6 +296,100 @@
 </section>
 
 <!-- ============================================
+     TÉLÉSERVICES (CRT.TG) & PARCOURS ASSURÉ
+============================================ -->
+<section class="section-pad" id="teleservices">
+  <div class="container">
+    <div class="text-center mx-auto mb-5" style="max-width:700px;">
+      <span class="eyebrow"><i class="bi bi-laptop"></i> Hub de Téléservices &bull; crt.tg</span>
+      <h2 class="section-title mt-3" style="font-size:clamp(1.8rem,3.2vw,2.4rem);">Vos démarches en ligne</h2>
+      <p class="section-sub mx-auto mt-2">Accédez aux services numériques de la CRT pour simplifier votre suivi sans vous déplacer.</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="crt-teleservice-card d-flex flex-column justify-content-between">
+          <div>
+            <span class="crt-badge-pill crt-badge-emerald mb-3">Disponible</span>
+            <h3 class="h5 font-display fw-bold mb-2">Contrôle de vie BIOSECU-CRT</h3>
+            <p class="text-muted small mb-4">Validation biométrique annuelle de votre existence par reconnaissance faciale, avec délivrance immédiate d'un récépissé électronique.</p>
+          </div>
+          <button type="button" onclick="openBiosecuModal()" class="btn-hw-primary justify-content-center">Accéder à BIOSECU-CRT <i class="bi bi-shield-check"></i></button>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="crt-teleservice-card d-flex flex-column justify-content-between">
+          <div>
+            <span class="crt-badge-pill crt-badge-emerald mb-3">Disponible</span>
+            <h3 class="h5 font-display fw-bold mb-2">Déclaration Mobile Money</h3>
+            <p class="text-muted small mb-4">Enregistrez ou mettez à jour votre compte <strong>Mixx by YAS</strong> ou <strong>Moov Money</strong> pour le versement sécurisé de votre pension.</p>
+          </div>
+          <a href="https://crt.tg/" target="_blank" rel="noopener noreferrer" class="btn-hw-primary justify-content-center">Déclarer sur crt.tg <i class="bi bi-box-arrow-up-right"></i></a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="crt-teleservice-card d-flex flex-column justify-content-between">
+          <div>
+            <span class="crt-badge-pill" style="background:#E2E8F0;color:#334155;">Bientôt</span>
+            <h3 class="h5 font-display fw-bold mt-3 mb-2">Demande de liquidation</h3>
+            <p class="text-muted small mb-4">Dépôt dématérialisé du dossier de mise à la retraite et suivi en temps réel de l'instruction jusqu'au premier versement.</p>
+          </div>
+          <span class="btn btn-outline-secondary disabled justify-content-center" aria-disabled="true">Ouverture prochaine</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 p-lg-5 rounded-4 bg-white border" style="border-color:var(--clr-border) !important;">
+      <div class="row align-items-center mb-4">
+        <div class="col-lg-8">
+          <h3 class="h4 font-display fw-bold mb-1">Le régime par répartition : solidarité entre générations</h3>
+          <p class="text-muted small mb-0">Les cotisations des agents publics en activité financent directement les pensions des retraités, sous la garantie de l'État (Loi N° 91-11).</p>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-lg">
+          <div class="crt-parcours-step">
+            <span class="crt-parcours-num">1</span>
+            <h4 class="h6 fw-bold mb-1">Immatriculation</h4>
+            <p class="text-muted small mb-0">Attribution du numéro d'affiliation dès l'entrée dans la fonction publique.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg">
+          <div class="crt-parcours-step">
+            <span class="crt-parcours-num">2</span>
+            <h4 class="h6 fw-bold mb-1">Suivi de carrière</h4>
+            <p class="text-muted small mb-0">Enregistrement des avancements, bonifications et services validés.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg">
+          <div class="crt-parcours-step">
+            <span class="crt-parcours-num">3</span>
+            <h4 class="h6 fw-bold mb-1">Recouvrement</h4>
+            <p class="text-muted small mb-0">Collecte régulière des cotisations salariales et patronales.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg">
+          <div class="crt-parcours-step">
+            <span class="crt-parcours-num">4</span>
+            <h4 class="h6 fw-bold mb-1">Pensions</h4>
+            <p class="text-muted small mb-0">Liquidation des droits et versement mensuel des arrérages.</p>
+          </div>
+        </div>
+        <div class="col-md-12 col-lg">
+          <div class="crt-parcours-step">
+            <span class="crt-parcours-num">5</span>
+            <h4 class="h6 fw-bold mb-1">Accompagnement</h4>
+            <p class="text-muted small mb-0">Contrôle de vie BIOSECU-CRT et suivi des ayants droit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
      DÉMARCHES PAR PROFIL
 ============================================ -->
 <section class="section-pad" id="demarches">
@@ -410,8 +500,11 @@
     <div class="contact-card" style="border:1px solid #D5E1F5;" data-aos="fade-up">
       <div class="row align-items-center g-5">
         <div class="col-lg-7">
-          <span class="eyebrow"><i class="bi bi-calculator-fill"></i> Barème Légal &bull; Loi N° 91-11</span>
-          <h2 class="section-title mt-3 mb-2" style="font-size:clamp(1.7rem,3vw,2.3rem);">Simulateur Officiel de Pension</h2>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="eyebrow"><i class="bi bi-calculator-fill"></i> Barème Légal &bull; Loi N° 91-11</span>
+            <span class="crt-demo-badge"><i class="bi bi-info-circle"></i> Simulation indicative</span>
+          </div>
+          <h2 class="section-title mt-3 mb-2" style="font-size:clamp(1.7rem,3vw,2.3rem);">Simulateur de Pension</h2>
           <p class="text-muted mb-4">Estimation basée sur la grille indiciaire des corps de l'État togolais.</p>
 
           <div class="row g-3">
@@ -560,6 +653,7 @@
       <div class="text-center mx-auto mb-5" style="max-width:600px;">
         <span class="eyebrow" style="background:rgba(255,255,255,.15);color:#fff;"><i class="bi bi-chat-quote-fill"></i> Avis des Assurés</span>
         <h2 class="section-title mt-3 text-white" style="font-size:clamp(1.7rem,3vw,2.3rem);">Ce que disent nos aînés</h2>
+        <span class="crt-demo-badge mt-2"><i class="bi bi-info-circle"></i> Témoignages illustratifs (prototype)</span>
       </div>
       <div class="row g-4 justify-content-center">
         <div class="col-md-6 col-lg-4">
@@ -634,7 +728,8 @@
             <p class="text-muted small mb-3">Quartier Administratif, Région Maritime</p>
           </div>
           <div class="pt-2 border-top">
-            <a href="tel:+22822214011" class="fw-bold" style="color:#1B4F8A;">(+228) 22 21 40 11</a>
+            <a href="tel:+22822214011" class="fw-bold d-block" style="color:var(--clr-primary);">(+228) 22 21 40 11</a>
+            <a href="tel:+22822216051" class="small text-muted">(+228) 22 21 60 51</a>
           </div>
         </div>
       </div>
@@ -647,7 +742,9 @@
             <p class="text-muted small mb-3">Lomé, Région Maritime</p>
           </div>
           <div class="pt-2 border-top">
-            <a href="tel:+22822505026" class="fw-bold" style="color:#1B4F8A;">(+228) 22 50 50 26</a>
+            <a href="tel:+22822505025" class="fw-bold d-block" style="color:var(--clr-primary);">(+228) 22 50 50 25</a>
+            <a href="tel:+22822502113" class="small text-muted d-block">(+228) 22 50 21 13</a>
+            <span class="text-muted" style="font-size:.72rem;">Numéros à confirmer selon le site officiel</span>
           </div>
         </div>
       </div>
@@ -786,6 +883,22 @@
           </form>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     PARTENAIRES & RÉFÉRENCES INSTITUTIONNELLES
+============================================ -->
+<section class="py-4 bg-white border-top border-bottom" style="border-color:var(--clr-border) !important;" aria-label="Partenaires et références institutionnelles">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+      <span class="small fw-bold text-uppercase text-muted me-2">Écosystème institutionnel :</span>
+      <span class="crt-partner-pill"><i class="bi bi-flag"></i> République du Togo</span>
+      <span class="crt-partner-pill"><i class="bi bi-bank"></i> Ministère de l'Économie et des Finances</span>
+      <span class="crt-partner-pill"><i class="bi bi-shield-plus"></i> INAM / Assurance Maladie Universelle</span>
+      <span class="crt-partner-pill"><i class="bi bi-people"></i> CNSS</span>
+      <span class="crt-partner-pill"><i class="bi bi-globe-africa"></i> CIPRES</span>
     </div>
   </div>
 </section>

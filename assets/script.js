@@ -396,3 +396,32 @@ function showToast(msg) {
         toast.classList.remove('show');
     }, 3500);
 }
+
+
+/* ============================================
+   ACCESSIBILITÉ CRT — TAILLE DE TEXTE (A / A+)
+============================================ */
+function setFontSize(mode) {
+  var html = document.documentElement;
+  var btnNormal = document.getElementById('btn-font-normal');
+  var btnLarge = document.getElementById('btn-font-large');
+  if (mode === 'large') {
+    html.classList.add('font-size-lg');
+    if (btnLarge) btnLarge.classList.add('active');
+    if (btnNormal) btnNormal.classList.remove('active');
+    try { localStorage.setItem('crt_font_size', 'large'); } catch (e) {}
+  } else {
+    html.classList.remove('font-size-lg');
+    if (btnNormal) btnNormal.classList.add('active');
+    if (btnLarge) btnLarge.classList.remove('active');
+    try { localStorage.setItem('crt_font_size', 'normal'); } catch (e) {}
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  try {
+    if (localStorage.getItem('crt_font_size') === 'large') {
+      setFontSize('large');
+    }
+  } catch (e) {}
+});
