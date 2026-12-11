@@ -1,3 +1,28 @@
-document/
+# --- Fichiers système (macOS / Windows) ---
+.DS_Store
 __MACOSX/
+Thumbs.db
+desktop.ini
+
+# --- Éditeurs ---
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Sauvegardes locales (l'historique git fait déjà ce travail) ---
+_sauvegarde-*/
+*.bak
+
+# --- Documents de travail, non publiés avec le site ---
+document/
 chartegraphique.jpg
+
+# --- Fichiers sans rapport avec le site ---
+test.ts
+
+# --- Secrets et dépendances (par précaution) ---
+.env
+.env.*
+node_modules/
+*.log

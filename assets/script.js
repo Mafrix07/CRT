@@ -1,427 +1,147 @@
-document.addEventListener('DOMContentLoaded', function () {
+/* =========================================================
+   Caisse de Retraites du Togo — script de la page d'accueil
+   Les autres pages du gabarit utilisent script-legacy.js.
+   ========================================================= */
+(function () {
+  'use strict';
 
-    /* ---------- AOS INIT ---------- */
-    if (typeof AOS !== 'undefined') {
-        AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 80 });
-    }
+  /* ---------- Taille du texte (A- / A / A+) ---------- */
+  var root = document.documentElement;
+  var fsButtons = document.querySelectorAll('.crt-fontsize button[data-fs]');
 
-    /* ---------- PRELOADER ---------- */
-    var preloader = document.getElementById('preloader');
-    if (preloader) {
-        window.addEventListener('load', function () {
-            setTimeout(function () { preloader.classList.add('hide'); }, 350);
-        });
-        setTimeout(function () { preloader.classList.add('hide'); }, 2200);
-    }
-
-    /* ---------- SCROLL TO TOP + PROGRESS RING ---------- */
-    var scrollTopBtn = document.getElementById('scrollTop');
-    var nav = document.getElementById('mainNav');
-    var progressCircle = scrollTopBtn ? scrollTopBtn.querySelector('.progress') : null;
-    var circumference = 0;
-
-    if (scrollTopBtn && progressCircle) {
-        var radius = 23;
-        circumference = 2 * Math.PI * radius;
-        progressCircle.style.strokeDasharray = circumference;
-        progressCircle.style.strokeDashoffset = circumference;
-
-        function scrollToTopHandler() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
-        scrollTopBtn.addEventListener('click', scrollToTopHandler);
-        scrollTopBtn.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scrollToTopHandler(); }
-        });
-    }
-
-    function updateScrollProgress() {
-        if (!scrollTopBtn || !progressCircle) return;
-        var scrollTop = window.scrollY;
-        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        var pct = docHeight > 0 ? scrollTop / docHeight : 0;
-        progressCircle.style.strokeDashoffset = circumference - pct * circumference;
-        if (scrollTop > 400) scrollTopBtn.classList.add('show');
-        else scrollTopBtn.classList.remove('show');
-    }
-
-    function onScroll() {
-        if (nav) {
-            if (window.scrollY > 40) nav.classList.add('scrolled');
-            else nav.classList.remove('scrolled');
-        }
-        updateScrollProgress();
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    /* ---------- COLLAPSE MOBILE MENU ON LINK CLICK ---------- */
-    document.querySelectorAll('#navMenu .nav-link').forEach(function (link) {
-        link.addEventListener('click', function () {
-            var collapseEl = document.getElementById('navMenu');
-            if (collapseEl && typeof bootstrap !== 'undefined') {
-                var bsCollapse = bootstrap.Collapse.getInstance(collapseEl);
-                if (bsCollapse) bsCollapse.hide();
-            }
-        });
+  function setFontSize(size) {
+    if (size === 'md') root.removeAttribute('data-fs');
+    else root.setAttribute('data-fs', size);
+    fsButtons.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-fs') === size ? 'true' : 'false');
     });
-
-    /* ---------- ANIMATED COUNTERS ---------- */
-    var counters = document.querySelectorAll('.counter');
-    var counted = new WeakSet();
-    function animateCounter(el) {
-        var target = parseInt(el.getAttribute('data-target'), 10);
-        if (isNaN(target)) return;
-        var duration = 1600;
-        var startTime = null;
-        function step(ts) {
-            if (!startTime) startTime = ts;
-            var progress = Math.min((ts - startTime) / duration, 1);
-            var eased = 1 - Math.pow(1 - progress, 3);
-            var value = Math.floor(eased * target);
-            el.textContent = value.toLocaleString('fr-FR');
-            if (progress < 1) requestAnimationFrame(step);
-            else el.textContent = target.toLocaleString('fr-FR');
-        }
-        requestAnimationFrame(step);
-    }
-    if (counters.length > 0) {
-        var counterObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting && !counted.has(entry.target)) {
-                    counted.add(entry.target);
-                    animateCounter(entry.target);
-                }
-            });
-        }, { threshold: 0.4 });
-        counters.forEach(function (c) { counterObserver.observe(c); });
-    }
-
-    /* ---------- PROGRESS BARS ---------- */
-    var progressBars = document.querySelectorAll('.cause-progress-fill');
-    if (progressBars.length > 0) {
-        var progressObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    var el = entry.target;
-                    el.style.width = el.getAttribute('data-progress') + '%';
-                    progressObserver.unobserve(el);
-                }
-            });
-        }, { threshold: 0.3 });
-        progressBars.forEach(function (bar) { progressObserver.observe(bar); });
-    }
-
-    /* ---------- MOUSE-FOLLOW GLOW IN HERO ---------- */
-    var heroGlow = document.querySelector('.hero-glow');
-    var heroSection = document.querySelector('.hero');
-    if (heroSection && heroGlow && window.matchMedia('(pointer:fine)').matches) {
-        heroSection.addEventListener('mousemove', function (e) {
-            var rect = heroSection.getBoundingClientRect();
-            var x = e.clientX - rect.left;
-            var y = e.clientY - rect.top;
-            heroGlow.style.transform = 'translate(' + (x - 260) * 0.15 + 'px,' + (y - 260) * 0.15 + 'px)';
-        });
-    }
-
-    /* ---------- CONTACT FORM (CRT) ---------- */
-    var form = document.getElementById('contactForm');
-    var status = document.getElementById('formStatus');
-    if (form && status) {
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
-            if (!form.checkValidity()) {
-                form.classList.add('was-validated');
-                return;
-            }
-            status.innerHTML = '<div class="alert alert-success mt-2 mb-0" style="border-radius:12px;"><i class="bi bi-check-circle-fill me-2"></i>Votre message a bien été transmis aux services de la CRT. Nous vous répondrons dans les meilleurs délais.</div>';
-            form.reset();
-            form.classList.remove('was-validated');
-        });
-    }
-
-    /* ---------- INIT ACTUARIAL SIMULATOR IF PRESENT ---------- */
-    if (document.getElementById('actu-corps')) {
-        calculerActuariat();
-    }
-
-    /* ---------- NEWSLETTER DEMO HANDLER ---------- */
-    document.querySelectorAll('.newsletter-input button, .nl-form button').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-            var container = btn.closest('.newsletter-input, .nl-form');
-            var input = container ? container.querySelector('input[type="email"]') : null;
-            if (input && input.value.trim()) {
-                e.preventDefault();
-                showToast('Inscription confirmée aux communiqués officiels de la CRT.');
-                input.value = '';
-            }
-        });
-    });
-
-});
-
-
-/* ---------- FAQ SEARCH + CATEGORY FILTER ---------- */
-var searchInput = document.getElementById('faqSearch');
-if (searchInput) {
-    var clearBtn = document.getElementById('faqClear');
-    var catButtons = document.querySelectorAll('.faq-cat-btn');
-    var faqItems = document.querySelectorAll('.faq-item');
-    var faqGroups = document.querySelectorAll('.faq-group');
-    var emptyState = document.getElementById('faqEmpty');
-    var activeCat = 'all';
-
-    function applyFilters() {
-        var term = searchInput.value.trim().toLowerCase();
-        if (clearBtn) clearBtn.classList.toggle('show', term.length > 0);
-        var anyVisible = false;
-
-        faqItems.forEach(function (item) {
-            var matchesCat = activeCat === 'all' || item.getAttribute('data-cat') === activeCat;
-            var text = item.textContent.toLowerCase();
-            var matchesSearch = term === '' || text.indexOf(term) !== -1;
-            var visible = matchesCat && matchesSearch;
-            item.setAttribute('data-hidden', visible ? 'false' : 'true');
-            if (visible) anyVisible = true;
-        });
-
-        faqGroups.forEach(function (group) {
-            var visibleItems = group.querySelectorAll('.faq-item[data-hidden="false"]');
-            group.style.display = visibleItems.length > 0 ? '' : 'none';
-        });
-
-        if (emptyState) emptyState.classList.toggle('show', !anyVisible);
-    }
-
-    searchInput.addEventListener('input', applyFilters);
-    if (clearBtn) {
-        clearBtn.addEventListener('click', function () {
-            searchInput.value = '';
-            applyFilters();
-            searchInput.focus();
-        });
-    }
-
-    catButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            catButtons.forEach(function (b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-            activeCat = btn.getAttribute('data-cat');
-            applyFilters();
-        });
-    });
-}
-
-
-/* ---------- TOC SCROLLSPY ---------- */
-var tocLinks = document.querySelectorAll('#policyToc a');
-if (tocLinks.length > 0) {
-    var sections = Array.from(tocLinks).map(function (link) {
-        return document.getElementById(link.getAttribute('href').substring(1));
-    }).filter(Boolean);
-
-    function updateTocActive() {
-        if (sections.length === 0) return;
-        var scrollPos = window.scrollY + 140;
-        var current = sections[0];
-        sections.forEach(function (sec) {
-            if (sec.offsetTop <= scrollPos) current = sec;
-        });
-        tocLinks.forEach(function (link) {
-            link.classList.toggle('active', link.getAttribute('href') === '#' + current.id);
-        });
-    }
-    window.addEventListener('scroll', updateTocActive, { passive: true });
-    updateTocActive();
-
-    tocLinks.forEach(function (link) {
-        link.addEventListener('click', function (e) {
-            e.preventDefault();
-            var target = document.getElementById(link.getAttribute('href').substring(1));
-            if (target) window.scrollTo({ top: target.offsetTop - 96, behavior: 'smooth' });
-        });
-    });
-}
-
-
-/* ---------- REPORT DOWNLOAD (CRT) ---------- */
-var reportStatus = document.getElementById('reportStatus');
-if (reportStatus) {
-    document.querySelectorAll('.btn-report').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var name = btn.getAttribute('data-report');
-            reportStatus.innerHTML = '<div class="alert alert-primary d-inline-flex align-items-center gap-2 mb-0" style="border-radius:12px;"><i class="bi bi-check-circle-fill"></i>Document <strong>' + name + '</strong> prêt — disponible aux guichets CRT et sur crt.tg.</div>';
-            showToast('Document sélectionné : ' + name);
-        });
-    });
-}
-
-
-/* ============================================
-   CRT PORTAL INTERACTIVE FUNCTIONS
-============================================ */
-
-/* Accessibilité */
-function setFontSize(size) {
-    var body = document.body;
-    var btnLarge = document.getElementById('btn-font-large');
-    var btnNormal = document.getElementById('btn-font-normal');
-    if (size === 'large') {
-        body.classList.add('font-large');
-        if (btnLarge) btnLarge.classList.add('active');
-        if (btnNormal) btnNormal.classList.remove('active');
-    } else {
-        body.classList.remove('font-large');
-        if (btnNormal) btnNormal.classList.add('active');
-        if (btnLarge) btnLarge.classList.remove('active');
-    }
-}
-
-function toggleContrast() {
-    document.body.classList.toggle('high-contrast');
-}
-
-/* Guichet Express */
-function verifierPension(e) {
-    e.preventDefault();
-    var inputEl = document.getElementById('input-matricule');
-    var resultBlock = document.getElementById('statut-pension-result');
-    var matriculeSpan = document.getElementById('res-matricule');
-    if (!inputEl || !resultBlock || !matriculeSpan) return;
-    var val = inputEl.value.trim();
-    if (val) {
-        matriculeSpan.textContent = val.toUpperCase();
-        resultBlock.classList.remove('d-none');
-        showToast('Dossier trouvé : statut valide pour ' + val.toUpperCase());
-    }
-}
-
-/* Onglets Démarches */
-function switchGovProfile(profileKey, btn) {
-    document.querySelectorAll('.crt-profile-tab').forEach(function (b) {
-        b.classList.remove('active');
-    });
-    if (btn) btn.classList.add('active');
-    document.querySelectorAll('.gov-profile-panel').forEach(function (panel) {
-        panel.classList.add('d-none');
-    });
-    var active = document.getElementById('gov-profil-' + profileKey);
-    if (active) active.classList.remove('d-none');
-}
-
-/* Simulateur Actuariel Loi N° 91-11 */
-function calculerActuariat() {
-    var corpsEl = document.getElementById('actu-corps');
-    var anneesEl = document.getElementById('actu-annees');
-    var salaireEl = document.getElementById('actu-salaire');
-    if (!corpsEl || !anneesEl || !salaireEl) return;
-
-    var corps = corpsEl.value;
-    var annees = parseInt(anneesEl.value, 10) || 30;
-    var salaire = parseFloat(salaireEl.value) || 280000;
-    var maxTaux = (corps === 'MIL') ? 80 : 75;
-    var taux = Math.min(maxTaux, annees * 2.5);
-    var pensionBrute = Math.round(salaire * (taux / 100));
-    var retenue = Math.round(salaire * 0.06);
-    var partEtat = Math.round(salaire * 0.14);
-
-    var mEl = document.getElementById('actu-res-mensuel');
-    var aEl = document.getElementById('actu-res-annuel');
-    var tEl = document.getElementById('actu-res-taux');
-    var rEl = document.getElementById('actu-res-retenue');
-    var eEl = document.getElementById('actu-res-etat');
-
-    if (mEl) mEl.textContent = pensionBrute.toLocaleString('fr-FR');
-    if (aEl) aEl.textContent = (pensionBrute * 12).toLocaleString('fr-FR') + ' FCFA';
-    if (tEl) tEl.textContent = taux.toFixed(1).replace('.', ',') + ' %';
-    if (rEl) rEl.textContent = '- ' + retenue.toLocaleString('fr-FR') + ' FCFA';
-    if (eEl) eEl.textContent = '+ ' + partEtat.toLocaleString('fr-FR') + ' FCFA';
-}
-
-/* Filtre Actualités & Blog */
-function filtrerGovNews(cat, btn) {
-    document.querySelectorAll('.crt-news-filter-btn, .blog-filter button').forEach(function (b) {
-        b.classList.remove('active');
-    });
-    if (btn) btn.classList.add('active');
-    document.querySelectorAll('.gov-news-card').forEach(function (card) {
-        var cardCat = card.getAttribute('data-news-cat');
-        if (cat === 'all' || cardCat === cat) {
-            card.classList.remove('d-none');
-        } else {
-            card.classList.add('d-none');
-        }
-    });
-}
-
-/* Modales BIOSECU & Communiqués */
-function openBiosecuModal() {
-    var badge = document.getElementById('crtModalBadge');
-    var title = document.getElementById('crtModalTitle');
-    var body = document.getElementById('crtModalBody');
-    var cta = document.getElementById('crtModalCta');
-    var modalEl = document.getElementById('crtInfoModal');
-    if (badge) badge.textContent = 'BIOSECU-CRT';
-    if (title) title.textContent = 'Contrôle de vie biométrique';
-    if (body) body.textContent = "Vous allez être redirigé vers l'interface biométrique officielle de la CRT (crt.tg). Parcours : 1) Numéro de pension → 2) Code SMS → 3) Photo pièce d'identité + selfie → 4) Récépissé électronique. Campagne ouverte jusqu'au 16 février 2027.";
-    if (cta) cta.classList.remove('d-none');
-    if (modalEl && typeof bootstrap !== 'undefined') {
-        bootstrap.Modal.getOrCreateInstance(modalEl).show();
-    }
-}
-
-function openArticleModal(titleText, contentText) {
-    var badge = document.getElementById('crtModalBadge');
-    var title = document.getElementById('crtModalTitle');
-    var body = document.getElementById('crtModalBody');
-    var cta = document.getElementById('crtModalCta');
-    var modalEl = document.getElementById('crtInfoModal');
-    if (badge) badge.textContent = 'Communiqué Officiel CRT';
-    if (title) title.textContent = titleText;
-    if (body) body.textContent = contentText;
-    if (cta) cta.classList.add('d-none');
-    if (modalEl && typeof bootstrap !== 'undefined') {
-        bootstrap.Modal.getOrCreateInstance(modalEl).show();
-    }
-}
-
-/* Toast Notification */
-var toastTimer = null;
-function showToast(msg) {
-    var toast = document.getElementById('crtToast');
-    var textEl = document.getElementById('crtToastText');
-    if (!toast || !textEl) return;
-    textEl.textContent = msg;
-    toast.classList.add('show');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-        toast.classList.remove('show');
-    }, 3500);
-}
-
-
-/* ============================================
-   ACCESSIBILITÉ CRT — TAILLE DE TEXTE (A / A+)
-============================================ */
-function setFontSize(mode) {
-  var html = document.documentElement;
-  var btnNormal = document.getElementById('btn-font-normal');
-  var btnLarge = document.getElementById('btn-font-large');
-  if (mode === 'large') {
-    html.classList.add('font-size-lg');
-    if (btnLarge) btnLarge.classList.add('active');
-    if (btnNormal) btnNormal.classList.remove('active');
-    try { localStorage.setItem('crt_font_size', 'large'); } catch (e) {}
-  } else {
-    html.classList.remove('font-size-lg');
-    if (btnNormal) btnNormal.classList.add('active');
-    if (btnLarge) btnLarge.classList.remove('active');
-    try { localStorage.setItem('crt_font_size', 'normal'); } catch (e) {}
+    try { localStorage.setItem('crt-fs', size); } catch (e) {}
   }
-}
+  fsButtons.forEach(function (b) {
+    b.addEventListener('click', function () { setFontSize(b.getAttribute('data-fs')); });
+  });
+  setFontSize(root.getAttribute('data-fs') || 'md');
 
-document.addEventListener('DOMContentLoaded', function () {
-  try {
-    if (localStorage.getItem('crt_font_size') === 'large') {
-      setFontSize('large');
+  /* ---------- Onglets accessibles (parcours et prestations) ---------- */
+  function initTabs(list) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
     }
-  } catch (e) {}
-});
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+    return select;
+  }
+
+  var selectors = {};
+  document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+    var select = initTabs(list);
+    list.querySelectorAll('[role="tab"]').forEach(function (t) { selectors[t.id] = select; });
+  });
+
+  function openTab(id) {
+    var tab = document.getElementById(id);
+    if (tab && selectors[id]) selectors[id](tab, false);
+  }
+
+  // Liens qui ouvrent directement un onglet : data-tab="tab-remboursement" ou data-journey="3"
+  document.querySelectorAll('[data-tab]').forEach(function (a) {
+    a.addEventListener('click', function () { openTab(a.getAttribute('data-tab')); });
+  });
+  document.querySelectorAll('[data-journey]').forEach(function (a) {
+    a.addEventListener('click', function () { openTab('etape-' + a.getAttribute('data-journey')); });
+  });
+
+  /* ---------- Menu mobile : se referme après un clic ---------- */
+  var navMenu = document.getElementById('navMenu');
+  if (navMenu && window.bootstrap) {
+    navMenu.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (navMenu.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(navMenu).hide();
+      });
+    });
+  }
+
+  /* ---------- Simulateur de pension de retraite ----------
+     Paramètres repris de la page « Nos services » de caissederetraites.tg.
+     À FAIRE VALIDER par la Direction des Prestations : la page publie la formule
+     « indice x point indiciaire x (années x 2) / 100 » mais mentionne aussi
+     « 2,5 % par annuité ». */
+  var CRT_POINT_INDICE = 2331;        // valeur annuelle du point d'indice (F CFA)
+  var CRT_TAUX_PAR_ANNEE = 2;         // % par année de service (formule publiée)
+  var CRT_MAJORATION_ENFANT = 17912;  // F CFA par an et par enfant
+  var CRT_ENFANTS_MAX = 4;
+
+  var indiceEl = document.getElementById('actu-indice');
+  var anneesEl = document.getElementById('actu-annees');
+  var enfantsEl = document.getElementById('actu-enfants');
+
+  function fmt(n) { return Math.round(n).toLocaleString('fr-FR'); }
+  function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+
+  function calculer() {
+    var indice = parseInt(indiceEl.value, 10);
+    var annees = parseInt(anneesEl.value, 10);
+    var enfants = parseInt(enfantsEl.value, 10) || 0;
+
+    setText('label-actu-annees', annees + ' ans');
+
+    if (!(indice > 0)) {
+      ['actu-res-mensuel', 'actu-res-annuel', 'actu-res-majoration', 'actu-res-taux'].forEach(function (id) { setText(id, '—'); });
+      return;
+    }
+
+    var taux = annees * CRT_TAUX_PAR_ANNEE;
+    var base = indice * CRT_POINT_INDICE * taux / 100;
+    var majoration = Math.min(Math.max(enfants, 0), CRT_ENFANTS_MAX) * CRT_MAJORATION_ENFANT;
+    var annuel = base + majoration;
+
+    setText('actu-res-mensuel', fmt(annuel / 12));
+    setText('actu-res-annuel', fmt(annuel) + ' F CFA');
+    setText('actu-res-majoration', fmt(majoration) + ' F CFA / an');
+    setText('actu-res-taux', String(taux).replace('.', ',') + ' %');
+  }
+
+  if (indiceEl && anneesEl && enfantsEl) {
+    [indiceEl, anneesEl, enfantsEl].forEach(function (el) { el.addEventListener('input', calculer); });
+    document.getElementById('simulateur-form').addEventListener('submit', function (e) { e.preventDefault(); });
+    calculer();
+  }
+
+  /* ---------- Compte à rebours de l'enrôlement BIOSECU ----------
+     Date du communiqué du 15 novembre 2026. */
+  var countdowns = document.querySelectorAll('.crt-countdown[data-deadline]');
+  function updateCountdowns() {
+    countdowns.forEach(function (el) {
+      var end = new Date(el.getAttribute('data-deadline'));
+      var days = Math.ceil((end - new Date()) / 86400000);
+      if (isNaN(days)) return;
+      el.textContent = days > 1 ? 'Plus que ' + days + ' jours'
+                     : days === 1 ? 'Dernier jour'
+                     : 'Enrôlement clôturé';
+      el.hidden = false;
+    });
+  }
+  if (countdowns.length) {
+    updateCountdowns();
+    setInterval(updateCountdowns, 3600000);
+  }
+})();
